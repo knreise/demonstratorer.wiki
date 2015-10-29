@@ -72,11 +72,11 @@ now run ```grunt demos```
 
 And the demonstrator should be listed on localhost:8080. If you click it, You should see something like this:
 
-MAP1.png
+![](http://knreise.no/images/tutorial/map1.png)
 
 Here everything seems to work, but clicking on a feature doesn't seem to work
 
-MAP2.png
+![](http://knreise.no/images/tutorial/map2.png)
 
 This is because we expect some attributes to be set on our data, namely:
 
@@ -94,7 +94,7 @@ add line:
         columns: ['name as title', 'comment as content']
     },
 
-MAP3.png
+![](http://knreise.no/images/tutorial/map3.png)
 
 Now things looks better. Notice that the title shows up when you mouseover a marker as well.
 
@@ -116,7 +116,7 @@ The default marker color is blue, but this can be changed using the style proper
             }
         ];
 
-map4.png
+![](http://knreise.no/images/tutorial/map4.png)
 
 #Clustering
 To disable clustering, set cluster property to false
@@ -158,7 +158,7 @@ We have a column named 'image', but using the above trick we can rename it to th
             }
         ];
 
-MAP5.png
+![](http://knreise.no/images/tutorial/map5.png)
 
 ## Custom templates
 
@@ -208,7 +208,7 @@ Mine looks like this:
 
 And this gives this result:
 
-MAP6.png
+![](http://knreise.no/images/tutorial/map6.png)
 
 ## Limiting area
 Yo don't want to show all of norway? Fine, limit your map to a bounding-box (see http://bboxfinder.com) 
@@ -231,4 +231,4 @@ Here is kommune: '0602'
             layer: 'norges_grunnkart'
         });
 
-MAP7.png
+![](http://knreise.no/images/tutorial/map7.png)
