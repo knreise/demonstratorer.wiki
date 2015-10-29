@@ -53,3 +53,155 @@ breweries.js is the JavaScript behind our map, make a first version that looks l
     }());
 
 
+Keep things as they are for now, but change a few things: 
+1. If you are using the knreise CartoDB-account, there is no need to set user: 'norkart' on the fifth line, knreise is the default user.
+2. Change the name of the table in line 17 to your table name.
+
+
+Then edit ```/build.config.js```, find the section called ```demonstrators``` and add something like:
+
+    {
+      id: 'breweries',
+      name: 'Bryggerier',
+      description: 'TEST'
+    }
+
+now run ```grunt demos```
+
+And the demonstrator should be listed on localhost:8080. If you click it, You should see something like this:
+
+MAP1.png
+
+Here everything seems to work, but clicking on a feature doesn't seem to work
+
+MAP2.png
+
+This is because we expect some attributes to be set on our data, namely:
+
+- title
+- content
+- thumbnail
+- images
+
+But our dataset does not expose these. We could rename the columns in cartoDb to macth the expexted names, but we could also use the 'columns'-parameter to the cartodb-dataset and do some renaming:
+add line:
+
+    dataset: {
+        api: 'cartodb',
+        table: 'breweries',
+        columns: ['name as title', 'comment as content']
+    },
+
+MAP3.png
+
+Now things looks better. Notice that the title shows up when you mouseover a marker as well.
+
+## Changing colors
+The default marker color is blue, but this can be changed using the style property:
+
+        var datasets = [
+            {
+                name: 'Bryggerier',
+                provider: 'Bryggerier',
+                dataset: {
+                    api: 'cartodb',
+                    table: 'breweries',
+                    columns: ['name as title', 'comment as content']
+                },
+                isStatic: true,
+                bbox: false,
+                style: {fillcolor: '#FF8000'}
+            }
+        ];
+
+map4.png
+
+#Clustering
+To disable clustering, set cluster property to false
+
+        var datasets = [
+            {
+                name: 'Bryggerier',
+                provider: 'Bryggerier',
+                dataset: {
+                    api: 'cartodb',
+                    table: 'breweries',
+                    columns: ['name as title', 'comment as content']
+                },
+                isStatic: true,
+                bbox: false,
+                style: {fillcolor: '#FF8000'},
+                cluster: false
+            }
+        ];
+
+
+## Use images
+
+We have a column named 'image', but using the above trick we can rename it to thumbnail, and add the thumbnail: true-property to the style, and we have images:
+
+        var datasets = [
+            {
+                name: 'Bryggerier',
+                provider: 'Bryggerier',
+                dataset: {
+                    api: 'cartodb',
+                    table: 'breweries',
+                    columns: ['name as title', 'comment as content', 'image as thumbnail']
+                },
+                isStatic: true,
+                bbox: false,
+                style: {fillcolor: '#FF8000', thumbnail: true},
+                cluster: false
+            }
+        ];
+
+MAP5.png
+
+## Custom templates
+
+But, we could do better, and add our own template for the dataset:
+Go to ```/templates/datasets/``` and add a file, ```breweries.tmpl```
+
+And then edit ```/build.config.js```, find demoDatasetTemplates and add ```breweries```
+
+Finaly edit breweries.js again, add the template-property:
+
+        var datasets = [
+            {
+                name: 'Bryggerier',
+                provider: 'Bryggerier',
+                dataset: {
+                    api: 'cartodb',
+                    table: 'breweries',
+                    columns: ['name as title', 'comment as content', 'image as thumbnail']
+                },
+                isStatic: true,
+                bbox: false,
+                style: {fillcolor: '#FF8000', thumbnail: true},
+                cluster: false,
+                template: KR.Util.getDatasetTemplate('breweries')
+            }
+        ];
+
+Your popup is now blank, but add html (and use <%= property %> to insert data from feature properties) to breweries.tmpl
+
+Mine looks like this:
+
+    <h3><%= title %></h3>
+
+    <img class="fullwidth img-thumbnail" src="<%= image %>" />
+
+    <address>
+      <strong><%= title %></strong><br>
+      <%= street %><br>
+      <%= address %><br>
+      <abbr title="Phone">P:</abbr> <%= phone %>
+    </address>
+
+
+    <a href="<%= website %>"><%= website %></a>
+
+
+
+
