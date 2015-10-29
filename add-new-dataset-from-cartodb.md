@@ -1,5 +1,7 @@
 Let’s say you have a dataset in CartoDB like this:
 
+![](http://knreise.no/images/tutorial/cartodb.png)
+
 And you want to add it as a dataset in a map through knreise-demonstratorer.
 
 This tutorial shows you how that can be done in some simple steps. There are however some stuff I assume you have already done: setting up your local environment.  See [Getting started in the readme](https://github.com/knreise/demonstratorer/blob/master/README.md#development---getting-started) 
@@ -174,7 +176,7 @@ Finaly edit breweries.js again, add the template-property:
                 dataset: {
                     api: 'cartodb',
                     table: 'breweries',
-                    columns: ['name as title', 'comment as content', 'image as thumbnail']
+                    columns: ['name as title', 'image as thumbnail', '*']
                 },
                 isStatic: true,
                 bbox: false,
@@ -185,6 +187,8 @@ Finaly edit breweries.js again, add the template-property:
         ];
 
 Your popup is now blank, but add html (and use <%= property %> to insert data from feature properties) to breweries.tmpl
+
+Notice that I've changed the columns-property as well, to select all columns as well as the renaming.
 
 Mine looks like this:
 
@@ -202,6 +206,29 @@ Mine looks like this:
 
     <a href="<%= website %>"><%= website %></a>
 
+And this gives this result:
 
+MAP6.png
 
+## Limiting area
+Yo don't want to show all of norway? Fine, limit your map to a bounding-box (see http://bboxfinder.com) 
 
+If I set the bbox 10.162354,59.664273,11.205368,59.959135 (oslo area) in the call to KR.setupMap my map gets initially centered on that area. But, the api still loads everything from cartoDB
+
+Add another parameter to the dataset: bbox: true
+
+Now only breweries in the oslo area will show up. If you want to load new breweries when you pan the map, set isStatic to false.
+
+It is also possible to substitute the bbox-parameter with either ```fylke``` or ```kommune```.
+
+Here is kommune: '0602'
+
+        KR.setupMap(api, datasets, {
+            title: title,
+            //bbox: '10.162354,59.664273,11.205368,59.959135',
+            komm: '0602',
+            description: $('#description_template').html(),
+            layer: 'norges_grunnkart'
+        });
+
+MAP7.png
