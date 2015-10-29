@@ -309,3 +309,6 @@ Do you want another dataset in your map? Take a look at one of the other demonst
 ##Known problems
 
 remember to run ```grunt demos``` after changing your code
+
+
+## The code for this tutorial is in the cdb_tutorial branch https://github.com/knreise/demonstratorer/tree/cdb_tutorial
