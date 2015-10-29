@@ -232,3 +232,75 @@ Here is kommune: '0602'
         });
 
 ![](http://knreise.no/images/tutorial/map7.png)
+
+
+#Customizing splashscreen
+
+Did you notice the parameters title and description passed to setupMap?
+
+title is a global variable that matches the "name" you set in build.config.js, and ```$('#description_template').html()``` just gets the contents of breweries.txt. In additon you can provide a link to an image, using ```image```, so all this is tweakable:
+
+        KR.setupMap(api, datasets, {
+            title: 'My title',
+            //bbox: '10.162354,59.664273,11.205368,59.959135',
+            komm: '0602',
+            image: 'http://baconmockup.com/300/200/',
+            description: 'Long description here',
+            layer: 'norges_grunnkart'
+        });
+
+![](http://knreise.no/images/tutorial/map8.png)
+
+
+#more layers
+
+Do you want another dataset in your map? Take a look at one of the other demonstrators and borrow the relevant code, adding wikipedia is simple:
+
+    (function () {
+        'use strict';
+
+        var api = new KR.API({
+            cartodb: {
+                user: 'norkart'
+            }
+
+        });
+
+        var datasets = [
+            {
+                name: 'Bryggerier',
+                provider: 'Bryggerier',
+                dataset: {
+                    api: 'cartodb',
+                    table: 'breweries',
+                    columns: ['name as title', 'image as thumbnail', '*']
+                },
+                isStatic: true,
+                bbox: true,
+                style: {fillcolor: '#FF8000', thumbnail: true},
+                cluster: false,
+                template: KR.Util.getDatasetTemplate('breweries')
+            },
+            {
+                name: 'Wikipedia',
+                provider: 'Wikipedia',
+                dataset: {
+                    api: 'wikipedia'
+                },
+                template: KR.Util.getDatasetTemplate('wikipedia'),
+                style: {template: true},
+                minZoom: 13
+            }
+        ];
+
+        KR.setupMap(api, datasets, {
+            title: 'My title',
+            komm: '0301',
+            image: 'http://baconmockup.com/300/200/',
+            description: 'Long description here',
+            layer: 'norges_grunnkart'
+        });
+
+    }());
+
+![](http://knreise.no/images/tutorial/map9.png)
