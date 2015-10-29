@@ -304,3 +304,8 @@ Do you want another dataset in your map? Take a look at one of the other demonst
     }());
 
 ![](http://knreise.no/images/tutorial/map9.png)
+
+
+##Known problems
+
+remember to run ```grunt demos``` after changing your code
