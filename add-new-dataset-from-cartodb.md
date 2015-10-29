@@ -20,36 +20,36 @@ The content of breweries.txt is the description shoed in the splash screen, we'l
 
 breweries.js is the JavaScript behind our map, make a first version that looks like this
 
-`(function () {`
-    `'use strict';`
+    (function () {
+        'use strict';
 
-    `var api = new KR.API({`
-        `cartodb: {`
-            `user: 'norkart'`
-        `}`
+        var api = new KR.API({
+            cartodb: {
+                user: 'norkart'
+            }
 
-    `});`
+        });
 
-    `var datasets = [`
-        `{`
-            `name: 'Bryggerier',`
-            `provider: 'Bryggerier',`
-            `dataset: {`
-                `api: 'cartodb',`
-                `table: 'breweries'`
-            `},`
-            `isStatic: true,`
-            `bbox: false`
-        `}`
-    `];`
+        var datasets = [
+            {
+                name: 'Bryggerier',
+                provider: 'Bryggerier',
+                dataset: {
+                    api: 'cartodb',
+                    table: 'breweries'
+                },
+                isStatic: true,
+                bbox: false
+            }
+        ];
 
-    `KR.setupMap(api, datasets, {`
-        `title: title,`
-        `bbox: '2.4609375,56.9449741808516,33.3984375,71.85622888185527',`
-        `description: $('#description_template').html(),`
-        `layer: 'norges_grunnkart'`
-    `});`
+        KR.setupMap(api, datasets, {
+            title: title,
+            bbox: '2.4609375,56.9449741808516,33.3984375,71.85622888185527',
+            description: $('#description_template').html(),
+            layer: 'norges_grunnkart'
+        });
 
-`}());`
+    }());
 
 
